@@ -1,0 +1,153 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Nunito, sans-serif;
+}
+
+body {
+  background-color: #f2f2f2;
+}
+
+header {
+  height: 50px;
+  background-color: #ffffff;
+  box-shadow: 0px 0px 5px #202020;
+}
+
+.navBar {
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-inline: 50px;
+}
+
+.logo-wrapper h3 {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.logo-wrapper h3 span {
+  color: #930031;
+}
+
+.mode-wrapper span {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.main-content {
+  padding: 50px;
+}
+
+.filter-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.search-container {
+  display: flex;
+  align-items: center;
+  background-color: #ffffff;
+  box-shadow: 0 0 5px 1px rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+.search-icon {
+  padding-left: 10px;
+  color: #2d2e30;
+  font-size: 16px;
+}
+
+#searchInput {
+  flex: 1;
+  background-color: transparent;
+  border: none;
+  outline: none;
+  padding: 10px 150px 10px 16px;
+  color: #494949;
+  font-size: 16px;
+}
+
+#searchInput::placeholder {
+  color: #494949;
+}
+
+/* .select-container {
+} */
+
+.select-container select {
+  appearance: base-select;
+  background-color: #ffffff;
+  box-shadow: 0 0 5px 1px rgba(0, 0, 0, 0.2);
+  border: none;
+  outline: none;
+  min-width: 180px;
+  padding: 10px 16px;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+::picker(select) {
+  appearance: base-select;
+  background-color: #ffffff;
+  box-shadow: 0 0 5px 1px rgba(0, 0, 0, 0.2);
+  border: none;
+  outline: none;
+  margin-top: 6px;
+  padding: 10px 16px;
+  border-radius: 4px;
+}
+
+.country-details-wrapper {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 52px;
+  justify-content: flex-start;
+}
+
+.country-card {
+  max-width: 250px;
+  display: flex;
+  flex-direction: column;
+  align-items: left;
+  text-decoration-line: none;
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 0 5px 1px rgba(0, 0, 0, 0.2);
+  padding-bottom: 20px;
+}
+
+.country-details {
+  margin-inline: 14px;
+}
+
+.flagImg {
+  width: 230px;
+  margin-top: 10px;
+  margin-inline: 10px;
+  border-radius: 5px;
+}
+
+#countryName {
+  color: #171717;
+  font-size: 18px;
+  font-weight: 700;
+  margin-block: 10px;
+}
+
+.details-para {
+  color: #2d2e30;
+  font-size: 14px;
+  font-weight: 700;
+  margin-top: 5px;
+}
+
+#population,
+#region,
+#capital {
+  color: #494949;
+}
