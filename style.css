@@ -23,7 +23,12 @@ header {
   margin-inline: 50px;
 }
 
+.logo {
+  text-decoration: none;
+}
+
 .logo-wrapper h3 {
+  color: #000000;
   font-size: 20px;
   font-weight: 800;
 }
@@ -38,10 +43,11 @@ header {
 }
 
 .main-content {
-  padding: 50px;
+  padding: 40px 50px;
 }
 
 .filter-wrapper {
+  padding-bottom: 40px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -75,9 +81,6 @@ header {
   color: #494949;
 }
 
-/* .select-container {
-} */
-
 .select-container select {
   appearance: base-select;
   background-color: #ffffff;
@@ -105,7 +108,7 @@ header {
 .country-details-wrapper {
   display: inline-flex;
   flex-wrap: wrap;
-  gap: 52px;
+  gap: 54px;
   justify-content: flex-start;
 }
 

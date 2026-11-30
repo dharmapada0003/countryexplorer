@@ -6,7 +6,7 @@ async function fetchCountry() {
       // "https://api.restcountries.com/countries/v5?limit=100",
       {
         headers: {
-          Authorization: "",
+          Authorization: "rc_live_2fcc85540ee74ff3b5e532b7ed0db25c",
         },
       },
     );
