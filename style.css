@@ -20,7 +20,7 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-inline: 50px;
+  margin-inline: 100px;
 }
 
 .logo {
@@ -43,7 +43,7 @@ header {
 }
 
 .main-content {
-  padding: 40px 50px;
+  padding: 40px 100px;
 }
 
 .filter-wrapper {

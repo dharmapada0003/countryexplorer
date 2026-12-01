@@ -1,5 +1,5 @@
 .full-content-area {
-  margin-inline: 50px;
+  margin-inline: 100px;
 }
 
 .back-btn {
@@ -20,4 +20,44 @@
 
 .back-btn-icon {
   color: #000000;
+}
+
+.single-country-wrapper {
+  display: flex;
+  gap: 65px;
+}
+
+.single-country-img {
+  max-width: 40%;
+}
+
+.single-country-details-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.country-details-left-right {
+  display: flex;
+  gap: 50px;
+  margin-block: 16px;
+}
+
+.country-details-left-right p {
+  margin-top: 5px;
+}
+
+.border-countries-wrapper {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.border-countries-wrapper a {
+  text-decoration: none;
+  color: #494949;
+  background-color: #ffffff;
+  box-shadow: 0 0 5px 1px rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+  padding: 4px 14px;
 }
