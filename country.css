@@ -29,6 +29,7 @@
 
 .single-country-img {
   max-width: 40%;
+  border-radius: 4px;
 }
 
 .single-country-details-wrapper {
@@ -44,7 +45,13 @@
 }
 
 .country-details-left-right p {
-  margin-top: 5px;
+  margin-top: 8px;
+  color: #171717;
+  font-weight: 700;
+}
+
+.country-details-left-right p span {
+  color: #494949;
 }
 
 .border-countries-wrapper {
