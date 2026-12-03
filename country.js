@@ -1,0 +1,117 @@
+const singleCountryWrapper = document.querySelector(".single-country-wrapper");
+
+const queryString = window.location.search;
+const urlParams = new URLSearchParams(queryString);
+const countryName = urlParams.get("name");
+
+async function getSingleCountry() {
+  try {
+    const response = await fetch(
+      `https://api.restcountries.com/countries/v5/names.common/${countryName}`,
+      {
+        headers: { Authorization: "rc_live_2fcc85540ee74ff3b5e532b7ed0db25c" },
+      },
+    );
+
+    if (!response.ok) {
+      console.log("API Error:", response.status);
+      console.log(result.errors);
+      return;
+    }
+
+    const result = await response.json();
+
+    const singleCountry = result.data.objects[0];
+
+    let nativeName;
+
+    if (singleCountry?.names?.native?.[0]) {
+      nativeName = Object.values(singleCountry?.names?.native)?.[0].common;
+    } else {
+      nativeName = "No data";
+    }
+
+    const singleCountryData = `
+    <img
+          src="${singleCountry?.flag?.url_svg || "./placeholder-img.png"}"
+          alt="${singleCountry?.names?.common ?? ""} flag"
+          class="single-country-img"
+        />
+        <div class="single-country-details-wrapper">
+          <h2 class="single-country-name">${singleCountry?.names?.common ?? "No data"}</h2>
+
+          <div class="country-details-left-right">
+            <div class="country-details-left">
+              <p class="">
+                Native Name: <span class="native-name">${nativeName}</span>
+              </p>
+
+              <p>
+                Population: <span class="country-population">${singleCountry?.population?.toLocaleString("en-IN") ?? "No data"}</span>
+              </p>
+
+              <p>Region: <span class="country-region">${singleCountry?.region ?? "No data"}</span></p>
+
+              <p>
+                Sub Region:
+                <span class="country-sub-region">${singleCountry?.subregion ?? "No data"}</span>
+              </p>
+
+              <p>Capital: <span class="country-capital">${singleCountry?.capitals[0]?.name ?? "No data"}</span></p>
+            </div>
+            <div class="country-details-right">
+              <p>Top Level Domain: <span class="top-level-domain">${singleCountry?.tlds?.join(", ") ?? "No data"}</span></p>
+
+              <p>Currecies: <span class="currencies">${singleCountry?.currencies?.map((currency) => currency.name).join(", ") ?? "No data"}</span></p>
+
+              <p>
+                Languages: <span class="languages">${singleCountry?.languages.map((language) => language.name).join(", ") ?? "No data"}</span>
+              </p>
+            </div>
+          </div>
+          <div class="border-countries-wrapper">
+            <h3 class="border-countries">Border Countries:</h3>
+          </div>
+        </div>`;
+
+    singleCountryWrapper.innerHTML = singleCountryData;
+
+    const borderCountryWrapper = document.querySelector(
+      ".border-countries-wrapper",
+    );
+
+    if (singleCountry.borders) {
+      singleCountry.borders.forEach((border) => {
+        fetch(
+          `https://api.restcountries.com//countries/v5/codes.alpha_3/${border}`,
+          {
+            headers: {
+              Authorization: "rc_live_2fcc85540ee74ff3b5e532b7ed0db25c",
+            },
+          },
+        )
+          .then((response) => response.json())
+          .then((countryData) => {
+            // console.log(countryData.data.objects[0].names.common);
+
+            const borderCountry = document.createElement("a");
+
+            borderCountry.textContent =
+              countryData.data.objects[0].names.common;
+
+            borderCountry.href = `./country.html?name=${countryData.data.objects[0].names.common}`;
+
+            borderCountryWrapper.appendChild(borderCountry);
+          })
+
+          .catch((err) => {
+            console.log(err);
+          });
+      });
+    }
+  } catch (error) {
+    console.log(error);
+  }
+}
+
+getSingleCountry();

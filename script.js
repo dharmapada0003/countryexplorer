@@ -3,7 +3,7 @@ const countryWrapper = document.querySelector(".country-details-wrapper");
 async function fetchCountry() {
   try {
     const response = await fetch(
-      // "https://api.restcountries.com/countries/v5?limit=100",
+      "https://api.restcountries.com/countries/v5?limit=100",
       {
         headers: {
           Authorization: "rc_live_2fcc85540ee74ff3b5e532b7ed0db25c",
@@ -21,12 +21,9 @@ async function fetchCountry() {
 
     const countriesData = result.data.objects;
 
-    console.log(countriesData);
-
     countriesData.forEach((country) => {
-      console.log(country);
-
       const countryCard = document.createElement("a");
+      countryCard.href = `./country.html?name=${country?.names?.common}`;
       countryCard.classList.add("country-card");
 
       countryCard.innerHTML = `

@@ -14,6 +14,7 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
     />
+    <script src="./country.js" defer></script>
   </head>
   <body>
     <header>
@@ -30,49 +31,11 @@
       </nav>
     </header>
     <div class="full-content-area">
-      <a href="" class="back-btn"
-        ><i class="fa-solid fa-arrow-left back-btn-icon"></i>Back</a
+      <span class="back-btn" onclick="history.back()"
+        ><i class="fa-solid fa-arrow-left back-btn-icon"></i>Back</span
       >
 
-      <div class="single-country-wrapper">
-        <img
-          src="https://flags.restcountries.com/v5/svg/be.svg"
-          alt=""
-          class="single-country-img"
-        />
-        <div class="single-country-details-wrapper">
-          <h2 class="single-country-name">Belgium</h2>
-          <div class="country-details-left-right">
-            <div class="country-details-left">
-              <p class="">
-                Native Name: <span class="native-name">Belgie</span>
-              </p>
-              <p>
-                Population: <span class="country-population">1,13,19,511</span>
-              </p>
-              <p>Region: <span class="country-region">Europe</span></p>
-              <p>
-                Sub Region:
-                <span class="country-sub-region">Western Europe</span>
-              </p>
-              <p>Capital: <span class="country-capital">Brussels</span></p>
-            </div>
-            <div class="country-details-right">
-              <p>Top Level Domain: <span class="top-level-domain">be</span></p>
-              <p>Currecies: <span class="currencies">Euro</span></p>
-              <p>
-                Languages: <span class="languages">Dutch, French, German</span>
-              </p>
-            </div>
-          </div>
-          <div class="border-countries-wrapper">
-            <h3 class="border-countries">Border Countries:</h3>
-            <a href="" class="border-country-one">France</a>
-            <a href="" class="border-country-two">Germany</a>
-            <a href="" class="border-country-three">Netherlands</a>
-          </div>
-        </div>
-      </div>
+      <div class="single-country-wrapper"></div>
     </div>
   </body>
 </html>
