@@ -9,7 +9,7 @@ async function getSingleCountry() {
     const response = await fetch(
       `https://api.restcountries.com/countries/v5/names.common/${countryName}`,
       {
-        headers: { Authorization: "rc_live_2fcc85540ee74ff3b5e532b7ed0db25c" },
+        headers: { Authorization: "rc_live_049104242991468c97395030eaccc2b9" },
       },
     );
 
@@ -86,7 +86,7 @@ async function getSingleCountry() {
           `https://api.restcountries.com//countries/v5/codes.alpha_3/${border}`,
           {
             headers: {
-              Authorization: "rc_live_2fcc85540ee74ff3b5e532b7ed0db25c",
+              Authorization: "rc_live_049104242991468c97395030eaccc2b9",
             },
           },
         )

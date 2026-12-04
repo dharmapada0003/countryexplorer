@@ -1,12 +1,14 @@
 const countryWrapper = document.querySelector(".country-details-wrapper");
 
+const selectedRegion = document.querySelector("#selectCountry");
+
 async function fetchCountry() {
   try {
     const response = await fetch(
       "https://api.restcountries.com/countries/v5?limit=100",
       {
         headers: {
-          Authorization: "rc_live_2fcc85540ee74ff3b5e532b7ed0db25c",
+          Authorization: "rc_live_049104242991468c97395030eaccc2b9",
         },
       },
     );
@@ -51,3 +53,18 @@ async function fetchCountry() {
 }
 
 fetchCountry();
+
+selectedRegion.addEventListener("change", (evt) => {
+  const region = evt.target.value;
+
+  fetch(`https://api.restcountries.com/countries/v5/region/${region}`, {
+    headers: {
+      Authorization: "rc_live_049104242991468c97395030eaccc2b9",
+    },
+  })
+    .then((response) => response.json())
+    .then((regionData) => {
+      console.log(regionData.data.objects);
+    })
+    .catch((err) => console.log(err));
+});
