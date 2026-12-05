@@ -29,9 +29,19 @@
   margin-bottom: 40px;
 }
 
-.single-country-img {
+.country-img-wrapper {
   width: 40%;
   max-width: 400px;
+  border-radius: 4px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.single-country-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #494949;
   border-radius: 4px;
 }
 
@@ -80,9 +90,8 @@
 }
 
 @media (max-width: 860px) {
-  .single-country-img {
-    width: 100%;
-    max-width: 320px;
+  .country-img-wrapper {
+    width: 50%;
   }
 
   .single-country-wrapper {
@@ -100,5 +109,9 @@
 @media (max-width: 440px) {
   .full-content-area {
     margin-inline: 50px;
+  }
+
+  .country-img-wrapper {
+    width: 100%;
   }
 }

@@ -1,6 +1,8 @@
 const countryWrapper = document.querySelector(".country-details-wrapper");
-
 const selectedRegion = document.querySelector("#selectCountry");
+const searchInput = document.querySelector("#searchInput");
+
+let allCountries;
 
 async function fetchCountry() {
   try {
@@ -8,14 +10,13 @@ async function fetchCountry() {
       "https://api.restcountries.com/countries/v5?limit=100",
       {
         headers: {
-          Authorization: "rc_live_049104242991468c97395030eaccc2b9",
+          Authorization: "rc_live_6614e906a39a4c0d860268269e368b56",
         },
       },
     );
 
     if (!response.ok) {
       console.log("API Error:", response.status);
-      console.log(result.errors);
       return;
     }
 
@@ -23,12 +24,75 @@ async function fetchCountry() {
 
     const countriesData = result.data.objects;
 
-    countriesData.forEach((country) => {
-      const countryCard = document.createElement("a");
-      countryCard.href = `./country.html?name=${country?.names?.common}`;
-      countryCard.classList.add("country-card");
+    //Render All Countries
+    renderCountries(countriesData);
 
-      countryCard.innerHTML = `
+    //Search Filter
+    allCountries = countriesData;
+  } catch (err) {
+    console.error("Fetch Error:", err);
+  }
+}
+
+fetchCountry();
+
+//Search Filter
+searchInput.addEventListener("input", (evt) => {
+  const countryString = evt.target.value.toLowerCase();
+
+  const cleanText = countryString.trim();
+
+  const filteredCountry = allCountries.filter((country) => {
+    return country.names.common.toLowerCase().includes(cleanText);
+  });
+
+  renderCountries(filteredCountry);
+});
+
+//Select Filter
+selectedRegion.addEventListener("change", (evt) => {
+  const regionData = evt.target.value;
+
+  async function filterCountries(region) {
+    try {
+      const response = await fetch(
+        `https://api.restcountries.com/countries/v5/region/${region}`,
+        {
+          headers: {
+            Authorization: "rc_live_6614e906a39a4c0d860268269e368b56",
+          },
+        },
+      );
+
+      if (!response.ok) {
+        console.log("API Error:", response.status);
+        console.log(result.errors);
+        return;
+      }
+
+      const result = await response.json();
+
+      const countriesData = result.data.objects;
+
+      //Render Filtered Countries
+      renderCountries(countriesData);
+    } catch (err) {
+      console.error("Fetch Error:", err);
+    }
+  }
+
+  filterCountries(regionData);
+});
+
+function renderCountries(countriesData) {
+  countryWrapper.innerHTML = "";
+
+  countriesData.forEach((country) => {
+    const countryCard = document.createElement("a");
+    countryCard.href = `./country.html?name=${country?.names?.common}`;
+    countryCard.classList.add("country-card");
+
+    countryCard.innerHTML = `
         <div class="img-container">
             <img src="${country?.flag?.url_svg || "./placeholder-img.png"}" alt="${country?.names?.common ?? ""} flag" class="flagImg" />
         </div>
@@ -45,26 +109,6 @@ async function fetchCountry() {
             </p>
         </div>`;
 
-      countryWrapper.appendChild(countryCard);
-    });
-  } catch (err) {
-    console.error("Fetch Error:", err);
-  }
+    countryWrapper.appendChild(countryCard);
+  });
 }
-
-fetchCountry();
-
-selectedRegion.addEventListener("change", (evt) => {
-  const region = evt.target.value;
-
-  fetch(`https://api.restcountries.com/countries/v5/region/${region}`, {
-    headers: {
-      Authorization: "rc_live_049104242991468c97395030eaccc2b9",
-    },
-  })
-    .then((response) => response.json())
-    .then((regionData) => {
-      console.log(regionData.data.objects);
-    })
-    .catch((err) => console.log(err));
-});
