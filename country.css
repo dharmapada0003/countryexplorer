@@ -4,8 +4,8 @@
 
 .back-btn {
   text-decoration: none;
-  color: #494949;
-  background-color: #ffffff;
+  color: var(--text-color-header);
+  background-color: var(--elements-color);
   box-shadow: 0 0 5px 1px rgba(0, 0, 0, 0.2);
   border-radius: 4px;
   font-size: 20px;
@@ -20,7 +20,7 @@
 }
 
 .back-btn-icon {
-  color: #000000;
+  color: var(--text-color-secondary);
 }
 
 .single-country-wrapper {
@@ -41,7 +41,7 @@
   display: block;
   width: 100%;
   height: auto;
-  border: 1px solid #494949;
+  border: 1px solid var(--text-color-primary);
   border-radius: 4px;
 }
 
@@ -49,6 +49,10 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
+}
+
+.single-country-name {
+  color: var(--text-color-header);
 }
 
 .country-details-left-right {
@@ -59,12 +63,12 @@
 
 .country-details-left-right p {
   margin-top: 8px;
-  color: #171717;
+  color: var(--text-color-header);
   font-weight: 700;
 }
 
 .country-details-left-right p span {
-  color: #494949;
+  color: var(--text-color-primary);
 }
 
 .border-countries-wrapper {
@@ -75,15 +79,15 @@
 }
 
 .border-countries {
-  color: #171717;
+  color: var(--text-color-header);
   font-size: 16px;
 }
 
 .border-countries-wrapper a {
   text-decoration: none;
-  color: #494949;
+  color: var(--text-color-primary);
   font-weight: 700;
-  background-color: #ffffff;
+  background-color: var(--elements-color);
   box-shadow: 0 0 5px 1px rgba(0, 0, 0, 0.2);
   border-radius: 4px;
   padding: 4px 14px;

@@ -1,6 +1,8 @@
 const countryWrapper = document.querySelector(".country-details-wrapper");
 const selectedRegion = document.querySelector("#selectCountry");
 const searchInput = document.querySelector("#searchInput");
+const modeWrapper = document.querySelector(".mode-wrapper");
+const modeText = document.querySelector(".mode-text");
 
 let allCountries;
 
@@ -35,6 +37,72 @@ async function fetchCountry() {
 }
 
 fetchCountry();
+
+//User Selected Mode
+// const currentTheme = localStorage.getItem("theme");
+
+// if (currentTheme === "night") {
+//   document.body.classList.add("dark-mode");
+//   document.querySelector(".dark").style.display = "none";
+//   document.querySelector(".light").style.display = "inline-flex";
+//   modeText.textContent = "Light Mode";
+// } else {
+//   document.querySelector(".light").style.display = "none";
+//   document.querySelector(".dark").style.display = "inline-flex";
+//   modeText.textContent = "Dark Mode";
+// }
+
+// //Change Mode
+
+// modeWrapper.addEventListener("click", () => {
+//   document.body.classList.toggle("dark-mode");
+
+//   if (document.body.classList.contains("dark-mode")) {
+//     document.querySelector(".dark").style.display = "none";
+//     document.querySelector(".light").style.display = "inline-flex";
+//     modeText.textContent = "Light Mode";
+//     localStorage.setItem("theme", "night");
+//   } else {
+//     document.querySelector(".light").style.display = "none";
+//     document.querySelector(".dark").style.display = "inline-flex";
+//     modeText.textContent = "Dark Mode";
+//     localStorage.setItem("theme", "day");
+//   }
+// });
+
+//--------- OR Using a Function-------------
+
+// Get saved theme
+const currentTheme = localStorage.getItem("theme");
+
+if (currentTheme === "night") {
+  document.body.classList.add("dark-mode");
+}
+
+updateTheme(currentTheme === "night");
+
+// Change theme
+modeWrapper.addEventListener("click", () => {
+  document.body.classList.toggle("dark-mode");
+
+  const isDark = document.body.classList.contains("dark-mode");
+
+  updateTheme(isDark);
+
+  localStorage.setItem("theme", isDark ? "night" : "day");
+});
+
+function updateTheme(isDark) {
+  if (isDark) {
+    document.querySelector(".dark").style.display = "none";
+    document.querySelector(".light").style.display = "inline-flex";
+    modeText.textContent = "Light Mode";
+  } else {
+    document.querySelector(".light").style.display = "none";
+    document.querySelector(".dark").style.display = "inline-flex";
+    modeText.textContent = "Dark Mode";
+  }
+}
 
 //Search Filter
 searchInput.addEventListener("input", (evt) => {

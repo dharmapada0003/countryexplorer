@@ -1,4 +1,6 @@
 const singleCountryWrapper = document.querySelector(".single-country-wrapper");
+const modeWrapper = document.querySelector(".mode-wrapper");
+const modeText = document.querySelector(".mode-text");
 
 const queryString = window.location.search;
 const urlParams = new URLSearchParams(queryString);
@@ -117,3 +119,34 @@ async function getSingleCountry() {
 }
 
 getSingleCountry();
+
+const currentTheme = localStorage.getItem("theme");
+
+if (currentTheme === "night") {
+  document.body.classList.add("dark-mode");
+}
+
+updateTheme(currentTheme === "night");
+
+// Change theme
+modeWrapper.addEventListener("click", () => {
+  document.body.classList.toggle("dark-mode");
+
+  const isDark = document.body.classList.contains("dark-mode");
+
+  updateTheme(isDark);
+
+  localStorage.setItem("theme", isDark ? "night" : "day");
+});
+
+function updateTheme(isDark) {
+  if (isDark) {
+    document.querySelector(".dark").style.display = "none";
+    document.querySelector(".light").style.display = "inline-flex";
+    modeText.textContent = "Light Mode";
+  } else {
+    document.querySelector(".light").style.display = "none";
+    document.querySelector(".dark").style.display = "inline-flex";
+    modeText.textContent = "Dark Mode";
+  }
+}
