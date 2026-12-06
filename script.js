@@ -9,7 +9,7 @@ let allCountries;
 async function fetchCountry() {
   try {
     const response = await fetch(
-      "https://api.restcountries.com/countries/v5?limit=100",
+      // "https://api.restcountries.com/countries/v5?limit=100",
       {
         headers: {
           Authorization: "rc_live_6614e906a39a4c0d860268269e368b56",
