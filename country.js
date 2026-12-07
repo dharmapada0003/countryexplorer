@@ -96,7 +96,7 @@ async function getSingleCountry() {
         )
           .then((response) => response.json())
           .then((countryData) => {
-            // console.log(countryData.data.objects[0].names.common);
+            console.log(countryData.data.objects[0].names.common);
 
             const borderCountry = document.createElement("a");
 
