@@ -87,7 +87,7 @@ async function getSingleCountry() {
     if (singleCountry.borders) {
       singleCountry.borders.forEach((border) => {
         fetch(
-          `https://api.restcountries.com/countries/v5/codes.alpha_3/${border}`,
+          `https://api.restcountries.com/countries/v5/codes.alpha_3/${border}?`,
           {
             headers: {
               Authorization: "rc_live_049104242991468c97395030eaccc2b9",
@@ -100,8 +100,7 @@ async function getSingleCountry() {
 
             const borderCountry = document.createElement("a");
 
-            borderCountry.textContent =
-              countryData.data.objects[0].names.common;
+            borderCountry.textContent = `${countryData.data.objects[0].names.common}`;
 
             borderCountry.href = `./country.html?name=${countryData.data.objects[0].names.common}`;
 
