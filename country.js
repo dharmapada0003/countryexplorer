@@ -90,17 +90,18 @@ async function getSingleCountry() {
           `https://api.restcountries.com/countries/v5/codes.alpha_3/${border}?`,
           {
             headers: {
-              Authorization: "rc_live_049104242991468c97395030eaccc2b9",
+              Authorization: "rc_live_6614e906a39a4c0d860268269e368b56",
             },
           },
         )
           .then((response) => response.json())
           .then((countryData) => {
-            console.log(countryData.data.objects[0].names.common);
+            // console.log(countryData.data.objects[0].names.common);
 
             const borderCountry = document.createElement("a");
 
-            borderCountry.textContent = `${countryData.data.objects[0].names.common}`;
+            borderCountry.textContent =
+              countryData.data.objects[0].names.common;
 
             borderCountry.href = `./country.html?name=${countryData.data.objects[0].names.common}`;
 
